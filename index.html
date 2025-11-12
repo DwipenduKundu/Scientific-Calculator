@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scientific Calculator 💖</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="calculator">
+      <div class="top-bar">
+        <button class="history-btn" title="History">H</button>
+
+        <div class="display">
+          <div id="expression" class="expression"></div>
+          <div id="result" class="result">0</div>
+        </div>
+
+        <div class="toggles">
+          <button id="mode-btn" class="pill">deg</button>
+          <button id="inv-btn" class="pill">inv</button>
+        </div>
+      </div>
+
+      <!-- History panel -->
+      <div class="history-view" id="history-view" aria-hidden="true">
+        <div class="history-header">
+          <button class="back-btn" id="history-back">←</button>
+          <h3>History</h3>
+          <button id="clear-history" class="pill small">Clear</button>
+        </div>
+        <ul id="history-list"></ul>
+      </div>
+
+      <div class="buttons" id="buttons">
+        <!-- Row 1 -->
+        <button class="clear">AC</button>
+        <button class="back">⌫</button>
+        <button class="oper">(</button>
+        <button class="oper">)</button>
+        <button class="oper">%</button>
+
+        <!-- Row 2 -->
+        <button class="oper trig">sin</button>
+        <button class="oper trig">cos</button>
+        <button class="oper trig">tan</button>
+        <button class="oper">log</button>
+        <button class="oper">ln</button>
+
+        <!-- Row 3 -->
+        <button class="num">7</button>
+        <button class="num">8</button>
+        <button class="num">9</button>
+        <button class="oper">/</button>
+        <button class="oper">mod</button>
+
+        <!-- Row 4 -->
+        <button class="num">4</button>
+        <button class="num">5</button>
+        <button class="num">6</button>
+        <button class="oper">*</button>
+        <button class="oper">π</button>
+
+        <!-- Row 5 -->
+        <button class="num">1</button>
+        <button class="num">2</button>
+        <button class="num">3</button>
+        <button class="oper">-</button>
+        <button class="oper">e</button>
+
+        <!-- Row 6 -->
+        <button class="num">0</button>
+        <button class="num">00</button>
+        <button class="num">.</button>
+        <button class="oper">^</button>
+        <button class="equal">=</button>
+
+        <!-- Row 7 (extra functions row) -->
+        <button class="oper">√</button>
+        <button class="oper">x²</button>
+        <button class="oper">x³</button>
+        <button class="oper">1/x</button>
+        <button class="oper">!</button>
+
+        <!-- Row 8 -->
+        <button class="oper">exp</button>
+        <button class="oper">mod</button> <!-- duplicate mod intentionally available -->
+        <button class="oper">00</button> <!-- optional double-zero -->
+        <button class="oper">,</button>  <!-- placeholder (not used) -->
+        <button class="oper">ANS</button> <!-- recall last answer -->
+      </div>
+    </div>
+  </div>
+
+  <script src="calculation.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+[Direct link](https://dwipcalculator.netlify.app/)

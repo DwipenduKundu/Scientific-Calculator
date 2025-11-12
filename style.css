@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600&display=swap');
+
+:root{
+  --bg1: #ffd1dc;
+  --bg2: #ffe5ec;
+  --card: rgba(255,240,245,0.95);
+  --darkpink: #b30059;
+  --pink: #ff69b4;
+  --pink-strong: #ff1493;
+  --num: #ffc0cb;
+  --oper: #ffb6c1;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+
+.container{width:100%; display:flex; justify-content:center; padding:16px}
+
+.calculator{
+  width:380px;
+  background:var(--card);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 8px 25px rgba(255,182,193,0.6);
+  position:relative;
+  overflow:hidden;
+  backdrop-filter: blur(6px);
+}
+
+/* top bar: history, display, small toggles */
+.top-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.history-btn{
+  background:var(--pink);
+  color:#fff;
+  border:2px solid var(--darkpink);
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(255,105,180,0.35);
+  cursor:pointer;
+}
+
+.display{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  align-items:flex-end;
+}
+
+.expression{
+  width:100%;
+  min-height:28px;
+  color:var(--darkpink);
+  font-size:1rem;
+  opacity:0.9;
+  text-align:right;
+  word-break:break-all;
+}
+
+.result{
+  width:100%;
+  min-height:48px;
+  background:#fff0f5;
+  border-radius:12px;
+  padding:10px 12px;
+  color:var(--pink-strong);
+  font-size:1.6rem;
+  box-shadow: inset 0 0 10px rgba(255,182,193,0.25);
+  text-align:right;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+}
+
+/* small pills (deg/inv, clear history) */
+.toggles{ display:flex; gap:8px; margin-left:8px }
+.pill{
+  background: #fff0f5;
+  color:var(--pink-strong);
+  border:2px solid var(--darkpink);
+  border-radius:14px;
+  padding:6px 10px;
+  cursor:pointer;
+  font-weight:700;
+}
+/* reuse small pill style */
+.small{ padding:6px 8px; font-size:0.9rem }
+
+/* buttons grid */
+.buttons{
+  display:grid;
+  grid-template-columns: repeat(5,1fr);
+  gap:10px;
+  margin-top:8px;
+}
+
+/* generic button style */
+button{
+  height:56px;
+  border-radius:14px;
+  border:2px solid var(--darkpink);
+  font-weight:700;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  box-shadow:0 3px 8px rgba(255,105,180,0.25);
+  background: #ffeff5;
+}
+
+/* specific color groups */
+button.num{ background:var(--num); color:#fff }
+button.oper{ background:var(--oper); color:#fff }
+button.clear{ background:var(--pink); color:#fff }
+button.equal{ background: linear-gradient(145deg,var(--pink),var(--pink-strong)); color:#fff; height:56px; }
+
+/* compact visual tweaks */
+button:active{ transform:scale(.98) }
+button:hover{ transform:scale(1.04); box-shadow:0 6px 20px rgba(255,20,147,0.25) }
+
+@media (max-width:420px){
+  .calculator{ width:95% }
+  button{ height:52px; font-size:1rem }
+  .result{ font-size:1.4rem; min-height:44px }
+}
+
+/* history panel (mobile-style slide-up) */
+.history-view{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:0;
+  background: linear-gradient(180deg,#fff0f5,#ffe4ec);
+  border-top-left-radius:18px;
+  border-top-right-radius:18px;
+  box-shadow:0 -8px 30px rgba(255,182,193,0.35);
+  transform: translateY(100%);
+  transition: transform .35s cubic-bezier(.2,.9,.2,1), height .35s;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* open state */
+.history-view.active{
+  transform: translateY(0);
+  height:72%;
+}
+
+/* header inside history */
+.history-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 16px;
+  background:#ffd6e5;
+  border-top-left-radius:18px;
+  border-top-right-radius:18px;
+}
+
+.history-header h3{ flex:1; text-align:center; margin:0; color:var(--darkpink) }
+
+#history-list{
+  padding:14px;
+  margin:0;
+  list-style:none;
+  overflow:auto;
+  flex:1;
+}
+
+#history-list li{
+  background:#ffe4ec;
+  padding:12px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--darkpink);
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+#history-list li small{ color:#ff69b4; font-weight:600 }
+
+/* scrollbar tiny style for history on web */
+#history-list::-webkit-scrollbar{ width:8px }
+#history-list::-webkit-scrollbar-thumb{ background: rgba(179,0,89,0.2); border-radius:8px }
